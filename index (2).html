@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ECE student specializing in hardware and electronics engineering: board-level design and embedded systems for high-speed hardware and robotics.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Russell Nwokolo">
+<meta property="og:title" content="Russell Nwokolo | Hardware portfolio">
+<meta property="og:description" content="ECE student specializing in hardware and electronics engineering: board-level design and embedded systems for high-speed hardware and robotics.">
+<meta property="og:url" content="https://russellnwokolo.github.io/">
+<meta property="og:image" content="https://russellnwokolo.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Russell Nwokolo | Hardware portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9ece6;--ink:#16201b;--muted:#56635b;--panel:#f6f7f3;--line:#c5cbc2;--accent:#b8650a;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121815;--ink:#e4ebe5;--muted:#92a097;--panel:#1b231f;--line:#2f3b35;--accent:#f0a23c;color-scheme:dark}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans Condensed",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 56px}
+header{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:end;margin-bottom:22px}
+h1{margin:0;font-size:38px;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.sub{margin:6px 0 0;color:var(--muted);max-width:48ch}
+nav.links{display:flex;gap:18px;font-size:16px}
+nav.links a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+nav.links a:hover{border-color:var(--accent)}
+[hidden]{display:none!important}
+.home{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:max(28px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom))}
+.home-in{max-width:760px;margin:0 auto;width:100%}
+.kicker{margin:0 0 14px;color:var(--accent);font:500 14px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.home h1{font-size:clamp(44px,9vw,88px);line-height:1.02;letter-spacing:-.02em}
+.about{margin-top:28px;max-width:56ch}
+.about h2{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--muted)}
+.about p{margin:0;font-size:20px;line-height:1.5}
+.trace{display:block;width:100%;max-width:520px;margin:34px 0 14px;overflow:visible}
+.trace polyline{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
+.trace circle{fill:none;stroke:currentColor;stroke-width:3}
+.enter{display:inline-block;background:var(--accent);color:var(--bg);font-weight:600;font-size:19px;text-decoration:none;padding:12px 32px;border-radius:6px}
+.enter:hover{filter:brightness(1.08)}
+.home .links{margin-top:30px}
+.tagline{margin:0;font-size:clamp(22px,3.4vw,32px);line-height:1.2;font-weight:500;max-width:30ch;letter-spacing:-.01em}
+a:focus-visible,button:focus-visible,.hot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stage svg{display:block;width:100%;height:auto}
+.hint{margin:8px 6px 2px;color:var(--muted);font-size:14px}
+.traces polyline{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s ease-out .15s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.traces polyline{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+.hot{cursor:pointer}
+.hot .body{transition:stroke .15s}
+.hot:hover .body,.hot:focus-visible .body,.hot.on .body{stroke:#ffd36b;stroke-width:3.5}
+.hot text{pointer-events:none}
+.ref{font:11px "IBM Plex Mono",monospace;fill:#e9dfb8;opacity:.85;pointer-events:none}
+#detail{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;scroll-margin-top:16px}
+#detail[hidden]{display:none}
+.dh{display:flex;justify-content:space-between;gap:16px;align-items:start}
+#detail h2{margin:0;font-size:30px;line-height:1.15;font-weight:600}
+.tag{margin:4px 0 0;color:var(--accent);font:500 13px "IBM Plex Mono",monospace}
+.close{font:inherit;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer}
+.close:hover{border-color:var(--accent)}
+.outcome{font-size:20px;margin:18px 0 6px;max-width:52ch}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:32px}}
+h3{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--muted)}
+ul.feat{margin:0;padding-left:18px}
+ul.feat li{margin:4px 0}
+table.spec{width:100%;border-collapse:collapse;font:14px "IBM Plex Mono",monospace}
+.spec td{padding:7px 0;border-top:1px solid var(--line)}
+.spec td:last-child{text-align:right}
+.todo{color:var(--muted);font-style:italic}
+.shot{margin-top:22px;border:1.5px dashed var(--line);border-radius:8px;padding:34px 16px;text-align:center;color:var(--muted);font-size:15px}
+.sec{margin-top:20px;max-width:68ch}
+.sec p{margin:0 0 10px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.figs figure{margin:0}
+.figs figure.wide{grid-column:1/-1}
+.figs img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.figs figcaption{margin-top:6px;color:var(--muted);font-size:14px}
+@media(max-width:760px){.figs{grid-template-columns:1fr}}
+.sec video{display:block;width:100%;max-width:760px;border-radius:8px;border:1px solid var(--line);background:#000}
+.contrib{margin:0 0 24px}
+.contrib figure{margin:10px 0 0;max-width:760px}
+.contrib img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.contrib figcaption{margin-top:6px;color:var(--muted);font-size:14px}
+.sec a{color:var(--accent)}
+.sec.wide{max-width:none}
+.arch{margin:20px 0 4px;max-width:400px}
+.arch img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;filter:invert(1) hue-rotate(180deg)}
+.arch figcaption{margin-top:6px;color:var(--muted);font-size:13px}
+.lightbox{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(10,14,12,.8);padding:24px;cursor:zoom-out}
+.lightbox img{max-width:min(1000px,94vw);max-height:90vh;border-radius:8px;filter:invert(1) hue-rotate(180deg)}
+@media (prefers-color-scheme:dark){.arch img,.lightbox img{filter:none}}
+.pick{display:block;margin-top:8px;font:inherit;font-size:14px;background:var(--accent);color:var(--bg);border:0;border-radius:6px;padding:6px 14px;cursor:pointer}
+body.edit{padding-bottom:76px}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);font-size:15px}
+#bar button{font:inherit;font-weight:600;background:var(--accent);color:var(--bg);border:0;border-radius:6px;padding:7px 16px;cursor:pointer}
+#bar button:disabled{opacity:.45;cursor:default}
+pre{margin:0;padding:16px 18px;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;font:13px/1.55 "IBM Plex Mono",monospace;tab-size:4}
+pre code{font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.chips span{border:1px solid var(--line);border-radius:4px;padding:2px 9px;font:13px "IBM Plex Mono",monospace}
+.plinks{margin-top:18px;display:flex;gap:18px}
+.all{margin-top:30px}
+.all ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}
+.all li{border-top:1px solid var(--line)}
+.all a{display:block;padding:12px 0;text-decoration:none}
+.all small{display:block;color:var(--muted);font:13px/1.4 "IBM Plex Mono",monospace;margin-top:2px}
+.all a:hover b{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<section id="homeview" class="home">
+  <div class="home-in">
+    <p class="kicker">Hardware portfolio</p>
+    <h1>Russell Nwokolo</h1>
+    <div class="about">
+      <h2>About</h2>
+      <p>An ECE student specializing in hardware/electronics engineering, with an interest in board-level design and embedded systems for high-speed hardware and robotics applications.</p>
+    </div>
+    <svg class="trace" viewBox="0 0 520 40" aria-hidden="true" style="color:var(--accent)">
+      <g class="traces"><polyline pathLength="1" points="12,20 190,20 210,6 330,6 350,20 508,20"/></g>
+      <circle cx="7" cy="20" r="5"/><circle cx="513" cy="20" r="5"/>
+    </svg>
+    <a class="enter" href="#work">Enter</a>
+    <nav class="links" aria-label="Contact">
+      <a href="resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/russellnwokolo" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/russell-nwokolo/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:russell.nwokolo77@gmail.com">Email</a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap" id="workview" hidden>
+  <header>
+    <p class="tagline">My work is driven by my curiosity.</p>
+    <nav class="links" aria-label="Site">
+      <a href="#home">Home</a><a href="resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/russellnwokolo" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/russell-nwokolo/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:russell.nwokolo77@gmail.com">Email</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="stage">
+      <svg viewBox="0 0 900 540" role="group" aria-label="Stylized circuit board. Each component opens a project.">
+        <defs>
+          <pattern id="bga" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#6b7480"/></pattern>
+        </defs>
+        <rect x="20" y="20" width="860" height="500" rx="16" fill="#17604b" stroke="#0f4435" stroke-width="4"/>
+        <g fill="#0f4435"><circle cx="48" cy="48" r="9"/><circle cx="852" cy="48" r="9"/><circle cx="48" cy="492" r="9"/><circle cx="852" cy="492" r="9"/></g>
+
+        <g class="traces" fill="none" stroke="#d1a94f" stroke-width="3" stroke-linejoin="round" opacity=".92">
+          <polyline pathLength="1" points="200,100 250,100"/>
+          <polyline pathLength="1" points="200,120 250,120"/>
+          <polyline pathLength="1" points="340,100 365,100 365,215 380,215"/>
+          <polyline pathLength="1" points="340,120 350,120 350,245 380,245"/>
+          <polyline pathLength="1" points="640,100 590,100 590,215 540,215"/>
+          <polyline pathLength="1" points="640,120 610,120 610,245 540,245"/>
+          <polyline pathLength="1" points="240,390 310,390 310,300 380,300"/>
+          <polyline pathLength="1" points="240,410 330,410 330,320 380,320"/>
+          <polyline pathLength="1" points="640,390 570,390 570,300 540,300"/>
+          <polyline pathLength="1" points="640,410 550,410 550,320 540,320"/>
+          <polyline pathLength="1" points="460,190 460,50 800,50 800,92"/>
+        </g>
+        <text class="ref" x="450" y="452" text-anchor="middle" style="font-size:15px">Click a component to open its project.</text>
+        <text class="ref" x="300" y="486">REV A</text>
+        <text class="ref" x="300" y="500">R.Nwokolo</text>
+
+        <a href="#daq"><g class="hot" data-id="daq" tabindex="0" role="button" aria-label="20 MSPS data acquisition board">
+          <rect class="body" x="90" y="80" width="110" height="70" rx="4" fill="#23272e" stroke="#0b0d10" stroke-width="2"/>
+          <path d="M112 96 L112 134 L146 115 Z" fill="none" stroke="#e8ecf1" stroke-width="2"/>
+          <text x="172" y="120" text-anchor="middle" font-size="14" fill="#e8ecf1" font-family="IBM Plex Mono,monospace">DAQ</text>
+        </g></a>
+        <text class="ref" x="90" y="170">U1</text>
+
+        <a href="#cpu"><g class="hot" data-id="cpu" tabindex="0" role="button" aria-label="4-bit CPU">
+          <rect class="body" x="250" y="80" width="90" height="70" rx="4" fill="#23272e" stroke="#0b0d10" stroke-width="2"/>
+          <circle cx="264" cy="94" r="4" fill="#6b7480"/>
+          <text x="295" y="120" text-anchor="middle" font-size="14" fill="#e8ecf1" font-family="IBM Plex Mono,monospace">4-BIT CPU</text>
+        </g></a>
+        <text class="ref" x="250" y="170">U2</text>
+
+        <a href="#console"><g class="hot" data-id="console" tabindex="0" role="button" aria-label="Verilog game console">
+          <rect class="body" x="640" y="80" width="110" height="70" rx="4" fill="#23272e" stroke="#0b0d10" stroke-width="2"/>
+          <circle cx="800" cy="115" r="22" fill="#c9ced6" stroke="#6b7480" stroke-width="4"/>
+          <circle cx="800" cy="115" r="8" fill="#d1a94f"/>
+          <text x="695" y="120" text-anchor="middle" font-size="14" fill="#e8ecf1" font-family="IBM Plex Mono,monospace">CONSOLE</text>
+        </g></a>
+        <text class="ref" x="640" y="170">U3</text>
+
+        <a href="#pdm"><g class="hot" data-id="pdm" tabindex="0" role="button" aria-label="Solid-state power distribution module">
+          <rect x="387" y="197" width="146" height="146" fill="none" stroke="#c9ced6" stroke-width="10" stroke-dasharray="3 3"/>
+          <rect class="body" x="395" y="205" width="130" height="130" rx="4" fill="#23272e" stroke="#0b0d10" stroke-width="2"/>
+          <circle cx="410" cy="220" r="4" fill="#6b7480"/>
+          <text x="460" y="277" text-anchor="middle" font-size="18" fill="#ffd36b" font-family="IBM Plex Mono,monospace">PDM</text>
+        </g></a>
+        <text class="ref" x="380" y="370">U4</text>
+
+        <a href="#fsae"><g class="hot" data-id="fsae" tabindex="0" role="button" aria-label="FSAE low-voltage ecosystem">
+          <rect class="body" x="90" y="360" width="150" height="110" rx="4" fill="#23272e" stroke="#0b0d10" stroke-width="2"/>
+          <g fill="#c9ced6"><rect x="104" y="376" width="14" height="14"/><rect x="128" y="376" width="14" height="14"/><rect x="152" y="376" width="14" height="14"/><rect x="176" y="376" width="14" height="14"/><rect x="200" y="376" width="14" height="14"/></g>
+          <text x="165" y="434" text-anchor="middle" font-size="15" fill="#e8ecf1" font-family="IBM Plex Mono,monospace">FSAE LV</text>
+        </g></a>
+        <text class="ref" x="90" y="490">J1</text>
+
+        <a href="#turret"><g class="hot" data-id="turret" tabindex="0" role="button" aria-label="Vision-tracking turret motion control">
+          <rect class="body" x="640" y="360" width="160" height="110" rx="4" fill="#23272e" stroke="#0b0d10" stroke-width="2"/>
+          <rect x="656" y="376" width="128" height="26" rx="3" fill="#0b0d10"/>
+          <text x="720" y="438" text-anchor="middle" font-size="15" fill="#e8ecf1" font-family="IBM Plex Mono,monospace">TURRET</text>
+        </g></a>
+        <text class="ref" x="640" y="490">J2</text>
+      </svg>
+    </div>
+
+    <article id="detail" hidden aria-live="polite"></article>
+
+    <nav class="all" aria-label="All projects"><ul id="list"></ul></nav>
+  </main>
+  <footer>Rev A. Built by hand.</footer>
+</div>
+
+<script>
+/* EDIT HERE. One object per project.
+   specs: [label, value]. Values starting with "TODO" render muted until you replace them. */
+const PROJECTS=[
+ {id:"pdm",arch:"images/pdm-arch.png",name:"Solid-state Power Distribution Module",tag:"Hardware Designer: FSAE 2026-2027 EV",
+  outcome:"A custom 4-layer solid-state power distribution board built around the STM32F405 that protects critical vehicle subsystems without physical fuses, with programmable trip thresholds, live current monitoring, and CAN diagnostics.",
+  desc:"",
+  why:"Traditional fuse and relay boxes add weight, create mechanical failure points under heavy vibration, and make trackside troubleshooting slow and manual. I wanted a solid-state alternative designed from the ground up. It let me push my high-current PCB layout and power-electronics skills, and gave Red Raider Racing a ruggedized, configurable board with real-time current monitoring, programmable trip thresholds, and instant CAN diagnostics.",
+  how:[["Schematic architecture and programmable sensing","I designed the circuit around the STM32F405, with smart high-side switching stages, current-sense and voltage-sense feedback networks, non-volatile fault logging, and CAN communication with the VCU. Sense feedback goes straight into the MCU, so trip thresholds, inrush behavior, and channel states are configurable without physical fuses. The analog sensing rails are decoupled and filtered against switching noise."],
+       ["4-layer PCB layout","The board integrates the input protection and filtering stage, smart switching outputs, current and voltage feedback conditioning, the MCU, and the CAN interface. I used dedicated planes in the stackup, routed high-current switching paths with wide copper and thermal relief, and kept high-power switching separate from low-level sensing and CAN signals."]],
+  features:["Solid-state protection, no physical fuses","Real-time current and voltage monitoring","Programmable trip thresholds, inrush behavior, and channel states","CAN diagnostics to the VCU","Non-volatile fault logging"],
+  specs:[["MCU","STM32F405"],["PCB Stackup","4 layers"],["Interface","CAN bus"],["Channels","6"],["Max current","10 A"]],
+  shots:[["Schematic","images/pdm-schematic.png","wide"],["2D layout","images/pdm-2d.jpg"],["3D board","images/pdm-3d.jpg"]],
+  status:"Schematic and 4-layer layout are complete. Next: order the boards, assemble and bring up the hardware, then test programmable channel behavior, buck converter regulation, current and voltage feedback accuracy, and CAN communication with the VCU.",
+  skills:["Power electronics","Embedded systems","Automotive electronics"],links:[]},
+ {id:"cpu",arch:"images/cpu-arch.png",name:"4-bit CPU",tag:"Designer: Personal Project",
+  outcome:"A Harvard architecture CPU with a 4-bit datapath and a microcoded control unit, designed from scratch and built twice: from 74-series logic on breadboards, then as a Verilog twin running on a Basys 3 FPGA.",
+  desc:"",
+  why:"I wanted to understand how computers work at the lowest possible level, below C++ and assembly. My goal was to design a complete computer architecture from scratch, build it physically to learn the real-world constraints of digital logic, and then recreate it in Verilog to learn modern digital design and FPGA synthesis.",
+  how:[["Physical breadboard prototype","I built the CPU from discrete 74-series logic ICs, EEPROMs for the microcode and memory, and a 555 timer for clock synchronization. It took manually wiring and integrating six major hardware subsystems to run a custom 7-instruction ISA across a 16-address memory space."],
+       ["FPGA RTL twin","Once the physical architecture worked, I built a complete model of the CPU in Verilog. I verified it with waveform simulation to confirm the digital timing matched my architecture, then deployed the synthesized design to a Basys 3 FPGA board."]],
+  features:["Harvard architecture with a 4-bit datapath","Microcoded control unit","Custom 7-instruction ISA, 16-address memory space","Six hardware subsystems wired by hand","Verilog twin verified in waveform simulation"],
+  specs:[["Datapath","4-bit"],["ISA","7 instructions"],["Memory","16 addresses"],["FPGA","Basys 3"],["Architecture","Harvard"]],
+  shots:[["Even value (A) activating the zero flag","images/cpu-flag-zero.png","wide"],["Odd value (F) activating the carry/overflow flag","images/cpu-flag-carry.png","wide"]],
+  shead:"Results and takeaways",
+  status:"The project produced two fully functional versions of the same CPU: a tangible breadboard computer and a high-speed digital twin on a Basys 3 FPGA. Building both taught me instruction fetching, memory mapping, microcode generation, and how much more efficient hardware description languages are than manual breadboard wiring. The breadboard video runs a slightly different program and may skip steps because of voltage sag and EMI.",
+  skills:["Digital design","Computer architecture","FPGA"],links:[["Demo on the Basys 3 FPGA","https://youtu.be/QllykNn1sk0"],["Breadboard prototype video","https://youtu.be/TgJ3NvlFTbY"],["Code on GitHub","https://github.com/russellnwokolo/4-bit-cpu"]]},
+ {id:"daq",arch:"images/daq-arch.png",name:"20 MSPS data acquisition board",tag:"Hardware Designer: Personal Project",
+  outcome:"A from-scratch, high-speed DAQ board that filters messy real-world analog signals and digitizes them into a clean 20 MSPS stream for an FPGA to process and stream to my PC.",
+  desc:"",
+  why:"I wanted to learn more about data acquisition and strengthen my board-level design skills. That led me to build the whole data pipeline from scratch instead of using off-the-shelf modules: capture high-frequency analog signals and reliably feed them into an FPGA to stream to a PC. Because the FPGA handles the heavy lifting of data transfer, I needed a custom high-speed board to take real-world signals, filter them, and digitize them.",
+  how:[["Simulation and filter design","Before drawing any schematics, I designed the analog front end in LTspice. It uses low-noise op-amps for amplification and an anti-aliasing stage with a 3 dB corner at 1.09 MHz, so high-frequency noise can't fold back into the digitized data. I also added an optional gain path for signals under 150 mV that amplifies them for the ADC to sample. The simulations show a 130 mV signal at 500 kHz amplified, a 1 V signal at 500 kHz passing through, and a 1 V signal at 7 MHz filtered out."],
+       ["Schematic architecture and mixed-signal design","After the LTspice results held up, I captured the full circuit in KiCad around the ADA4891, ADC12020CIV, and LM4040 voltage reference. To keep digital switching from polluting sensitive analog nodes, I separated the analog and digital domains, added a precision reference and dedicated low-noise rail filtering, and placed local decoupling across the amplifier and converter supplies."],
+       ["4-layer PCB layout","The layout integrates the op-amp signal chain, Sallen-Key filter components, voltage reference, onboard clock oscillator, decoupling networks, and a digital output header. I used dedicated power and ground planes, kept high-speed return paths short and direct, and grouped the analog and digital sections to protect signal integrity."]],
+  features:["Anti-aliasing filter, 3 dB corner at 1.09 MHz","Optional gain path for signals under 150 mV","Separate analog and digital domains","Precision reference and low-noise rail filtering","Onboard clock oscillator and digital output header to the FPGA"],
+  specs:[["Sample rate","20 MSPS"],["PCB Stackup","4 layers"],["FPGA","Basys 3"],["Max input (rec.)","2 VAC"]],
+  shots:[["130 mV at 500 kHz: amplified","images/daq-sim-amplified.png","wide"],["1 V at 500 kHz: passes through","images/daq-sim-passes.png","wide"],["1 V at 7 MHz: filtered out","images/daq-sim-rejected.png","wide"],["Schematic","images/daq-schematic.png","wide"],["2D layout","images/daq-pcb-2d.jpg"],["3D board","images/daq-pcb-3d.jpg"]],
+  status:"Simulation, schematic capture, and the 4-layer layout are complete. Next: order the boards, assemble and bring up the hardware, then verify gain accuracy, filter roll-off, and ADC output integrity with real test signals.",
+  skills:["Mixed signal","Board-level design","DSP"],links:[]},
+ {id:"console",name:"Game console in pure hardware",tag:"Designer: ECE2372 Final Project",
+  outcome:"A responsive game-state console built entirely in Verilog, where a finite state machine handles real-time events, player inputs, and game boundary limits in hardware, with no microcontroller or software loops.",
+  desc:"",
+  why:"In my Digital Systems Design coursework, I was asked to bridge the gap between theoretical sequential logic and physical digital hardware. The objective was a responsive game state console in Verilog. Instead of relying on a microcontroller or software loops, all real-time events, player inputs, and game boundary limits had to be managed strictly in hardware.",
+  how:[["State machine architecture","I built the core logic as a finite state machine in Verilog. The FSM is the console's brain: it moves between game states based on real-time hardware events and enforces the boundary limit logic for the game mechanics."],
+       ["Testbench verification","Simulating the logic matters as much as writing it. Before synthesis, I wrote a testbench with automated pass/fail test cases to validate the FSM transitions. I also generated VCD files so I could inspect the simulation waveforms and confirm the timing was valid."]],
+  features:["FSM with IDLE, ACTIVE, and GAME_OVER states","Inputs: start button, collision event, game tick, ball position","Outputs: game state, player 1 score, game reset","Automated pass/fail testbench with VCD waveforms","Synthesized and run on an FPGA"],
+  specs:[["Language","Verilog"],["States","3"],["Target","FPGA"]],
+  shotsEnd:[["Simulation waveform (VCD)","images/console-waveform.png","wide"]],
+  code:[{title:"FSM module header",text:`module console_cpu(clk, rst, btn_start, collision_event, game_tick, ball_y,
+                   game_state, score_p1, game_reset);
+
+// clock and reset
+input wire clk;
+input wire rst;
+
+// game inputs
+input wire btn_start;
+input wire collision_event;
+input wire game_tick;
+input wire [7:0] ball_y;
+
+// game outputs
+output reg [2:0] game_state;
+output reg [7:0] score_p1;
+output reg game_reset;
+
+// internal registers
+reg [7:0] timer_counter;
+reg [2:0] current_state;
+reg [2:0] next_state;
+
+// state encoding
+localparam IDLE      = 3'b000;
+localparam ACTIVE    = 3'b001;
+localparam GAME_OVER = 3'b010;`},
+        {title:"Testbench setup",text:`\`timescale 1ns/1ps
+\`include "console_cpu.v"
+
+module console_cpu_tb();
+
+    // Testbench signals
+    reg clk_tb;
+    reg rst_tb;
+    reg btn_start_tb;
+    reg collision_event_tb;
+    reg game_tick_tb;
+    reg [7:0] ball_y_tb;
+    wire [2:0] game_state_tb;
+    wire [7:0] score_p1_tb;
+    wire game_reset_tb;
+    integer i; // loop variable
+
+    // Instantiate the UUT
+    console_cpu uut (
+        .clk(clk_tb),
+        .rst(rst_tb),
+        .btn_start(btn_start_tb),
+        .collision_event(collision_event_tb),
+        .game_tick(game_tick_tb),
+        .ball_y(ball_y_tb),
+        .game_state(game_state_tb),
+        .score_p1(score_p1_tb),
+        .game_reset(game_reset_tb)
+    );`}],
+  shead:"Results and deployment",
+  status:"After the simulated logic passed all the automated test cases, I synthesized the Verilog design and deployed the bitstream to an FPGA for physical testing. Watching the hardware react to state changes from my FSM solidified my understanding of sequential logic, RTL synthesis, and why testbench verification matters in FPGA workflows.",
+  skills:["Digital design","FPGA","Verification"],links:[["Demo video","https://youtu.be/pFjlNyb-Zzo"]]},
+ {id:"fsae",arch:"images/fsae-arch.png",name:"FSAE low-voltage ecosystem",tag:"Team Lead: FSAE 2026-2027 EV",
+  outcome:"",
+  desc:"I lead the end-to-end architecture, PCB design, harness manufacturing, and vehicle integration of Red Raider Racing's 2026-2027 low-voltage ecosystem, and mentor a sub-team of 15+ junior members. The focus is custom electronics that improve vehicle efficiency and remove legacy electrical failure modes, while staying within FSAE rules.",
+  video:"videos/project-2.mp4",
+  fhead:"Responsibilities",
+  features:["End-to-end LV architecture and vehicle integration","Custom PCBs and harness manufacturing","Strict FSAE rules compliance","Deterministic, fault-tolerant hardware for endurance","Mentoring and task allocation for 15+ juniors"],
+  specs:[["Season","2026-2027"],["Type","EV"],["Accumulator","24 V"]],
+  contribs:[
+   ["Solid-state LV Power Distribution Module","Replaced the legacy fused relay box with a custom 4-layer solid-state PDM built around an STM32F405. I engineered programmable PWM output control to reduce thermal strain on the cooling system, and a dual-CAN bridge to expand ECU telemetry bandwidth across the vehicle. <a href='#pdm'>Full project page</a>.",["4-layer PCB in KiCad","images/pdm-3d.jpg"]],
+   ["Safety indicator PCBs (RML and TSSI)","Designed FSAE-compliant boards for the Ready-to-Move Light and the Tractive System Status Indicator. Each uses 24V-to-5V DC-DC step-down regulation to interface the high-power battery rail with discrete digital logic ICs and 555 timers for visual status signaling.",["2-layer PCB in Fusion 360","images/fsae-indicators-pcb.jpg"]],
+   ["LV power architecture and battery sizing","Developed the complete low-voltage power budget. Sized and architected the 24V accumulator, and calculated the capacity and discharge rates needed to sustain peak loads during endurance events.",["24V battery sizing sheet","images/fsae-battery-sizing.png"]],
+   ["BMS architecture and prototyping","Drafted the hardware architecture and schematics for an Analog Devices-sponsored BMS that monitors cell voltages, thermal limits, and fault states. I prototyped and validated it on evaluation boards over isoSPI, which sped up design iterations ahead of custom PCB fabrication.",["ADBMS2950B eval board, logged test data","images/fsae-bms-test-data.png"]],
+   ["Shutdown circuit manufacturing and team leadership","Directed task allocation, schematic reviews, and hands-on assembly for 15+ junior members. Led fabrication of the complete shutdown circuit wiring harness, and kept the electronics budget down through component sourcing and vendor management."]
+  ],
+  skills:["Automotive electronics","Power electronics","Team leadership"],links:[]},
+ {id:"turret",arch:"images/turret-arch.png",name:"Vision-tracking turret",tag:"Hardware and Firmware Engineer: Robotics and Advanced Tech Society",
+  outcome:"An autonomous vision-tracking platform where live camera data drives precise mechanical movement, for which I designed the custom motor-driver PCB and wrote the STM32 PID firmware and the Python vision script.",
+  desc:"",
+  why:"As part of the Robotics and Advanced Tech Society, our goal was an autonomous vision-tracking platform where live camera data drives precise mechanical movement. That meant tightly integrating mechanical assemblies, computer vision software, embedded firmware, and custom power electronics that can drive high-current motors without disrupting sensitive logic circuits. My role was to architect the electrical hardware and develop the motor control firmware that makes the integration possible.",
+  how:[["Power electronics and EMI mitigation","I designed a custom 2-layer PCB for a 240 W (24 V, 10 A) overall power draw. To simplify assembly, it has onboard switches for microstepping adjustment, a reset button, and consolidated input pins for clean wiring. Dedicated 2-pin input and output terminals connect an external 5 V (4 A) buck converter module to power the logic. Because high-current motor switching creates significant electrical noise, I physically separated the high-power and low-power domains in the layout to suppress EMI."],
+       ["Firmware and vision architecture","I wrote the motor control firmware for an STM32, with a PID control loop for smooth, precise tracking on the X-axis (360 degrees) and Y-axis (120 degrees). To feed it targets, I wrote a Python script using OpenCV and PySerial that processes the live video feed and sends targeting coordinates to the STM32 over UART."]],
+  features:["240 W (24 V, 10 A) power stage on a 2-layer PCB","Onboard microstepping switches and reset button","Terminals for an external 5 V, 4 A buck module","High-power and low-power domains separated to suppress EMI","PID tracking on two axes, driven by an OpenCV vision script over UART"],
+  specs:[["Power","24 V, 10 A (240 W)"],["Logic supply","5 V, 4 A (external buck)"],["PCB Stackup","2 layers"],["Travel","X 360 deg, Y 120 deg"],["Target link","UART"]],
+  shots:[["Schematic","images/turret-schematic.png","wide"],["2D layout","images/turret-pcb-2d.png","wide"],["3D board","images/turret-pcb-3d.jpg"],["Assembled board","images/turret-board-photo.jpg"]],
+  code:{title:"PID control loop (firmware excerpt)",text:`float calculate_PID(PID_Controller *pid, float setpoint, float current_position) {
+    // 1. Calculate current error
+    float error = setpoint - current_position;
+
+    // 2. Calculate Integral (accumulated past error)
+    pid->integral += error;
+
+    // Integral anti-windup: prevents the integral from growing without
+    // bound if the turret gets physically stuck
+    if (pid->integral > 1000.0f) pid->integral = 1000.0f;
+    if (pid->integral < -1000.0f) pid->integral = -1000.0f;
+
+    // 3. Calculate Derivative (rate of change)
+    float derivative = error - pid->previous_error;
+
+    // 4. Save current error for the next loop
+    pid->previous_error = error;
+
+    // 5. Final output to send to the motor
+    return (pid->Kp * error) + (pid->Ki * pid->integral) + (pid->Kd * derivative);
+}`},
+  status:"The electrical hardware and embedded software are complete: the 2-layer PCB, the STM32 firmware, and the Python targeting script are delivered as a working subsystem. Next: hand them over for integration with the custom mechanical enclosures, then run system-level live tests to tune the PID loops for real-world tracking.",
+  skills:["Power electronics","Embedded systems","Motor control"],links:[["Firmware on GitHub","https://github.com/russellnwokolo/robotics-motion-control-subsystem/blob/prototype/turret_track.c"]]}
+];
+
+const $=s=>document.querySelector(s), d=$("#detail");
+const title=p=>p.tag.includes(": ")?p.tag.split(": ").slice(1).join(": "):p.tag;
+const sub=p=>`${title(p)}: ${p.skills.join(", ")}`;
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const val=v=>String(v).startsWith("TODO")?`<span class="todo">${v}</span>`:v;
+
+$("#list").innerHTML=PROJECTS.map(p=>`<li><a href="#${p.id}"><b>${p.name}</b><small>${sub(p)}</small></a></li>`).join("");
+
+/* Images embedded so this page also works as a single file (for example in a preview).
+   Delete an entry here to load that picture from the images/ folder instead. */
+const EMBED={};
+
+const arch=p=>`<figure class="arch"><img src="${imgSrc(p)}" data-path="${p}" alt="System architecture" tabindex="0" title="Click to enlarge"><figcaption>System architecture</figcaption></figure>`;
+function openBox(src){
+  const o=document.createElement("div");o.className="lightbox";
+  o.innerHTML='<img alt="System architecture, enlarged">';o.firstChild.src=src;
+  const k=e=>{if(e.key==="Escape")close()};
+  const close=()=>{o.remove();removeEventListener("keydown",k)};
+  o.onclick=close;addEventListener("keydown",k);document.body.appendChild(o);
+}
+d.addEventListener("click",e=>{const i=e.target.closest(".arch img");if(i)openBox(i.src)});
+d.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".arch img"))openBox(e.target.src)});
+const figs=a=>`<div class="figs">${a.map(s=>`<figure${s[2]?` class="${s[2]}"`:""}><img src="${imgSrc(s[1])}" data-path="${s[1]}" alt="${s[0]}"><figcaption>${s[0]}</figcaption></figure>`).join("")}</div>`;
+
+/* EDIT MODE: open index.html?edit to choose pictures from your computer.
+   Nothing is uploaded anywhere; "Download images" gives you a zip to unzip next to index.html. */
+const EDIT=/[?&]edit\b/.test(location.search), picks=new Map();
+const imgSrc=p=>picks.has(p)?picks.get(p).url:(EMBED[p]||p);
+async function shrink(file,path){
+  const bmp=await createImageBitmap(file),k=Math.min(1,1800/bmp.width);
+  const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  const png=/\.png$/i.test(path);
+  return new Promise(r=>c.toBlob(r,png?"image/png":"image/jpeg",.88));
+}
+function addPickers(){
+  d.querySelectorAll("figure").forEach(f=>{
+    const img=f.querySelector("img");if(!img)return;
+    const path=img.dataset.path,alt=img.alt,b=document.createElement("button");
+    b.className="pick";b.textContent="Choose image";
+    b.onclick=()=>{
+      const inp=document.createElement("input");inp.type="file";inp.accept="image/*";
+      inp.onchange=async()=>{
+        const file=inp.files[0];if(!file)return;
+        try{
+          const blob=await shrink(file,path),old=picks.get(path);
+          if(old)URL.revokeObjectURL(old.url);
+          const url=URL.createObjectURL(blob);picks.set(path,{blob,url});
+          const nu=Object.assign(new Image(),{src:url,alt});nu.dataset.path=path;
+          f.querySelector("img,.shot").replaceWith(nu);updateBar();
+        }catch(e){alert("Could not read that image. Try a PNG or JPG.")}
+      };
+      inp.click();
+    };
+    f.appendChild(b);
+  });
+}
+let bar;
+function updateBar(){
+  if(!bar)return;
+  bar.querySelector("span").textContent="Edit mode: "+picks.size+" image"+(picks.size===1?"":"s")+" chosen";
+  bar.querySelector("button").disabled=!picks.size;
+}
+if(EDIT){
+  document.body.classList.add("edit");
+  bar=document.createElement("div");bar.id="bar";
+  bar.innerHTML="<span></span><button>Download images (.zip)</button>";
+  document.body.appendChild(bar);
+  const sc=document.createElement("script");
+  sc.src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";document.head.appendChild(sc);
+  bar.querySelector("button").onclick=async()=>{
+    const z=new JSZip();picks.forEach((v,p)=>z.file(p,v.blob));
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(await z.generateAsync({type:"blob"}));a.download="portfolio-images.zip";a.click();
+  };
+  updateBar();
+}
+
+function show(id,scroll){
+  const p=PROJECTS.find(x=>x.id===id);
+  document.querySelectorAll(".hot").forEach(h=>h.classList.toggle("on",!!p&&h.dataset.id===id));
+  if(!p){d.hidden=true;return}
+  d.innerHTML=`
+   <div class="dh"><div><h2>${p.name}</h2><p class="tag">${sub(p)}</p></div><button class="close" id="x">Close</button></div>
+   ${p.outcome?`<p class="outcome">${val(p.outcome)}</p>`:""}
+   ${p.desc?`<p>${p.desc}</p>`:""}
+   ${p.arch?arch(p.arch):""}
+   ${p.why?`<div class="sec"><h3>Why I built it</h3><p>${p.why}</p></div>`:""}
+   ${p.how?`<div class="sec"><h3>How I engineered it</h3>${p.how.map(h=>`<p><b>${h[0]}.</b> ${h[1]}</p>`).join("")}</div>`:""}
+   ${p.video?`<div class="sec"><video controls preload="metadata" playsinline data-path="${p.video}" src="${EMBED[p.video]||p.video}"></video></div>`:""}
+   ${p.contribs?`<div class="sec"><h3>Key engineering contributions</h3>${p.contribs.map(c=>`<div class="contrib"><p><b>${c[0]}.</b> ${c[1]}</p>${c[2]?`<figure><img src="${imgSrc(c[2][1])}" data-path="${c[2][1]}" alt="${c[2][0]}"><figcaption>${c[2][0]}</figcaption></figure>`:""}</div>`).join("")}</div>`:""}
+   <div class="cols">
+     <div><h3>${p.fhead||"Features"}</h3><ul class="feat">${p.features.map(f=>`<li>${val(f)}</li>`).join("")}</ul></div>
+     <div><h3>Specifications</h3><table class="spec">${p.specs.map(s=>`<tr><td>${s[0]}</td><td>${val(s[1])}</td></tr>`).join("")}</table></div>
+   </div>
+   ${p.shots?figs(p.shots):(p.contribs||p.shotsEnd?"":`<div class="shot">Add a board render, bring-up photo, or scope capture here.</div>`)}
+   ${p.code?[].concat(p.code).map(c=>`<div class="sec wide"><h3>${c.title}</h3><pre><code>${esc(c.text)}</code></pre></div>`).join(""):""}
+   ${p.status?`<div class="sec"><h3>${p.shead||"Current status and next steps"}</h3><p>${p.status}</p></div>`:""}
+   ${p.shotsEnd?figs(p.shotsEnd):""}
+   <div class="plinks">${p.links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}</div>`;
+  d.hidden=false;
+  d.querySelectorAll("video").forEach(v=>v.onerror=()=>v.replaceWith(Object.assign(document.createElement("div"),{className:"shot",textContent:"Add "+v.dataset.path})));
+  d.querySelectorAll("figure img").forEach(i=>i.onerror=()=>i.replaceWith(Object.assign(document.createElement("div"),{className:"shot",textContent:"Add "+i.dataset.path})));
+  if(EDIT)addPickers();
+  $("#x").onclick=()=>{location.hash="work"};
+  if(scroll)d.scrollIntoView({block:"start"});
+}
+function route(){
+  const h=location.hash.slice(1),work=h!==""&&h!=="home";
+  $("#homeview").hidden=work;$("#workview").hidden=!work;
+  const id=PROJECTS.some(p=>p.id===h)?h:"";
+  show(id,!!id);
+  if(!id)window.scrollTo({top:0});
+}
+addEventListener("hashchange",route);
+document.querySelectorAll(".hot").forEach(h=>h.addEventListener("keydown",e=>{
+  if(e.key===" "){e.preventDefault();location.hash=h.dataset.id}
+}));
+route();
+</script>
+</body>
+</html>
